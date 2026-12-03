@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --maroon: #4a101b;
+  --maroon-light: #6b1a29;
+  --obsidian: #18090d;
+  --charcoal: #151515;
+  --steel: #6b6b6b;
+  --mist: #d8d5d2;
+  --cream: #f4f1ec;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--charcoal);
+  color: var(--cream);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Manrope", sans-serif;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Lenis smooth scroll requirements */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Selection */
+::selection {
+  background: var(--maroon-light);
+  color: var(--cream);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--maroon);
+  border-radius: 8px;
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--maroon-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Grain overlay */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Custom cursor (desktop only) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 236, 0.5);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.cursor-ring.is-active {
+  width: 90px;
+  height: 90px;
+  background: rgba(74, 16, 27, 0.55);
+  border-color: var(--maroon-light);
+}
+
+@media (hover: none), (max-width: 1023px) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Line reveal mask helper */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Gradient text */
+.text-gradient-maroon {
+  background: linear-gradient(120deg, #f4f1ec, #b9808c 60%, #4a101b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Section radial glow backgrounds */
+.bg-glow-dark {
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(107, 26, 41, 0.35),
+      transparent 42%
+    ),
+    radial-gradient(circle at 85% 80%, rgba(74, 16, 27, 0.25), transparent 45%),
+    var(--charcoal);
+}
+
+.bg-glow-obsidian {
+  background: radial-gradient(
+      circle at 80% 10%,
+      rgba(107, 26, 41, 0.3),
+      transparent 40%
+    ),
+    var(--obsidian);
+}
+
+.noise-border {
+  border: 1px solid rgba(216, 213, 210, 0.12);
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track.slow {
+  animation-duration: 46s;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Magnetic buttons */
+.magnetic-btn {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page transition overlay */
+.page-transition-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--obsidian);
+  transform: translateY(101%);
+  pointer-events: none;
+}
+
+/* Utility: hide scrollbar for horizontal drag areas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
